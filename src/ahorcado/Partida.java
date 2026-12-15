@@ -1,5 +1,6 @@
 package ahorcado;
 
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -8,8 +9,12 @@ import java.util.Set;
  */
 public class Partida {
 
+    public static final int MAX_FALLOS = 6;
+
     private final String palabra;
     private final Set<Character> letrasAcertadas = new LinkedHashSet<>();
+    private final Set<Character> letrasFalladas = new LinkedHashSet<>();
+    private int fallos;
 
     public Partida(String palabra) {
         if (palabra == null || palabra.isBlank()) {
@@ -36,7 +41,30 @@ public class Partida {
             letrasAcertadas.add(mayuscula);
             return true;
         }
+        if (fallos < MAX_FALLOS) {
+            fallos++;
+        }
+        letrasFalladas.add(mayuscula);
         return false;
+    }
+
+    public int getFallos() {
+        return fallos;
+    }
+
+    public int getIntentosRestantes() {
+        return MAX_FALLOS - fallos;
+    }
+
+    public Set<Character> getLetrasFalladas() {
+        return Collections.unmodifiableSet(letrasFalladas);
+    }
+
+    /**
+     * @return true cuando se ha alcanzado el máximo de intentos fallidos
+     */
+    public boolean intentosAgotados() {
+        return fallos >= MAX_FALLOS;
     }
 
     /**
