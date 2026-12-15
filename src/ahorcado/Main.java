@@ -12,11 +12,11 @@ public class Main {
         Scanner entrada = new Scanner(System.in);
 
         System.out.println("=== JUEGO DEL AHORCADO ===");
-        System.out.println("Palabra (" + partida.getPalabra().length() + " letras)");
+        System.out.println("Palabra (" + partida.getPalabra().length() + " letras), "
+                + Partida.MAX_FALLOS + " fallos como máximo");
 
-        while (!partida.palabraCompleta()) {
-            System.out.println();
-            System.out.println("Palabra: " + partida.getPalabraOculta());
+        while (!partida.palabraCompleta() && !partida.intentosAgotados()) {
+            mostrarEstado(partida);
             System.out.print("Introduce una letra: ");
             if (!entrada.hasNextLine()) {
                 return;
@@ -35,7 +35,14 @@ public class Main {
             }
         }
 
+        mostrarEstado(partida);
+    }
+
+    private static void mostrarEstado(Partida partida) {
         System.out.println();
+        System.out.println(DibujoAhorcado.dibujar(partida.getFallos()));
         System.out.println("Palabra: " + partida.getPalabraOculta());
+        System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS
+                + "  Letras falladas: " + partida.getLetrasFalladas());
     }
 }
