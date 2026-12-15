@@ -80,6 +80,27 @@ public class Partida {
     }
 
     /**
+     * @return true si la partida ha acabado, por victoria o por derrota
+     */
+    public boolean haTerminado() {
+        return haGanado() || haPerdido();
+    }
+
+    /**
+     * @return true si se ha adivinado la palabra
+     */
+    public boolean haGanado() {
+        return palabraCompleta();
+    }
+
+    /**
+     * @return true si se han agotado los intentos sin adivinar la palabra
+     */
+    public boolean haPerdido() {
+        return intentosAgotados() && !palabraCompleta();
+    }
+
+    /**
      * Representa la palabra mostrando las letras acertadas en todas sus
      * posiciones y un guion en las demás, separados por espacios.
      * Ejemplo: "JAVA" tras acertar la A -> "_ A _ A"

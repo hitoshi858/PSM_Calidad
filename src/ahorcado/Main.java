@@ -15,7 +15,7 @@ public class Main {
         System.out.println("Palabra (" + partida.getPalabra().length() + " letras), "
                 + Partida.MAX_FALLOS + " fallos como máximo");
 
-        while (!partida.palabraCompleta() && !partida.intentosAgotados()) {
+        while (!partida.haTerminado()) {
             mostrarEstado(partida);
             System.out.print("Introduce una letra: ");
             if (!entrada.hasNextLine()) {
@@ -36,6 +36,14 @@ public class Main {
         }
 
         mostrarEstado(partida);
+        System.out.println();
+        if (partida.haGanado()) {
+            System.out.println("¡VICTORIA! Has adivinado la palabra " + partida.getPalabra()
+                    + " con " + partida.getFallos() + " fallo(s).");
+        } else {
+            System.out.println("DERROTA. Has agotado los " + Partida.MAX_FALLOS
+                    + " intentos. La palabra era " + partida.getPalabra() + ".");
+        }
     }
 
     private static void mostrarEstado(Partida partida) {
